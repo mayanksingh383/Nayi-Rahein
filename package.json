@@ -1,0 +1,9 @@
+{
+  "name": "nayi-rahein-website",
+  "version": "1.0.0",
+  "description": "NAYI RAHEIN NGO Complete Connected Frontend & Local Backend Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

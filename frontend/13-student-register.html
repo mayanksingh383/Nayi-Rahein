@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - Nayi Rahein NGO</title>
+    <link href="../NR.jpg" rel="icon">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Overpass', sans-serif;
+            padding: 20px;
+        }
+        .register-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            padding: 50px;
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .register-header h1 {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .register-header p {
+            color: #999;
+            font-size: 14px;
+        }
+        .form-section-title {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        .form-section-title:first-of-type {
+            margin-top: 0;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        .form-group label .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        .form-group label .optional {
+            color: #95a5a6;
+            font-size: 12px;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s ease;
+            font-family: 'Overpass', sans-serif;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.1);
+        }
+        .form-group input::placeholder {
+            color: #bbb;
+        }
+        .password-strength {
+            margin-top: 8px;
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .password-strength-bar {
+            height: 100%;
+            background: #e0e0e0;
+            transition: all 0.3s ease;
+            width: 0%;
+        }
+        .password-strength-bar.weak {
+            background: #e74c3c;
+            width: 33%;
+        }
+        .password-strength-bar.medium {
+            background: #f39c12;
+            width: 66%;
+        }
+        .password-strength-bar.strong {
+            background: #27ae60;
+            width: 100%;
+        }
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: flex-start;
+            font-weight: normal;
+            color: #666;
+            font-size: 14px;
+        }
+        .checkbox-group input {
+            margin-right: 10px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+        .info-box {
+            background-color: #f5f7ff;
+            border-left: 4px solid #667eea;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .form-footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .form-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+            font-size: 14px;
+        }
+        .verification-badge {
+            display: inline-block;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+        .verification-badge.pending {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+        @media (max-width: 600px) {
+            .register-container {
+                padding: 30px 20px;
+            }
+            .register-header h1 {
+                font-size: 24px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h1>🎓 Student Registration</h1>
+            <p>Register for our courses and programs</p>
+        </div>
+
+        <div class="info-box">
+            ℹ️ <strong>Required Fields:</strong> Email and Mobile Number verification is mandatory for course enrollment.
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="studentRegisterForm" onsubmit="handleStudentRegistration(event)">
+            <!-- Personal Information -->
+            <div class="form-section-title">👤 Personal Information</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name <span class="required">*</span></label>
+                    <input type="text" name="first_name" id="firstName" placeholder="Enter first name" required>
+                </div>
+                <div class="form-group">
+                    <label>Last Name <span class="required">*</span></label>
+                    <input type="text" name="last_name" id="lastName" placeholder="Enter last name" required>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="form-section-title">📧 Contact Information</div>
+
+            <div class="form-group">
+                <label>
+                    Email Address <span class="required">*</span>
+                    <span class="verification-badge pending" id="emailBadge">Verify Required</span>
+                </label>
+                <input type="email" name="email" id="email" placeholder="Enter your email" required>
+                <small style="color: #999; display: block; margin-top: 5px;">Verification OTP will be sent to this email</small>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    Mobile Number <span class="required">*</span>
+                    <span class="verification-badge pending" id="mobileBadge">Verify Required</span>
+                </label>
+                <input type="tel" name="mobile" id="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                <small style="color: #999; display: block; margin-top: 5px;">OTP will be sent to this number</small>
+            </div>
+
+            <div class="form-group">
+                <label>Alternate Phone (Optional) <span class="optional">(Optional)</span></label>
+                <input type="tel" name="alternate_phone" id="alternatePhone" placeholder="Optional" pattern="[0-9]{10}">
+            </div>
+
+            <!-- Course Selection -->
+            <div class="form-section-title">📚 Course Selection</div>
+
+            <div class="form-group">
+                <label>Select Course <span class="required">*</span></label>
+                <select name="course_id" id="courseId" required onchange="updateCourseInfo()">
+                    <option value="">-- Select a course --</option>
+                    <option value="1">Basic Computer Literacy (6 weeks)</option>
+                    <option value="2">Digital Skills & Internet (4 weeks)</option>
+                    <option value="3">English Speaking Foundation (8 weeks)</option>
+                    <option value="4">Professional Development (6 weeks)</option>
+                    <option value="5">Skill Training Program (12 weeks)</option>
+                </select>
+            </div>
+            <div id="courseInfo" style="background: #f5f7ff; padding: 12px; border-radius: 8px; margin-bottom: 20px; display: none; font-size: 14px; color: #666;">
+                <strong>Course Details:</strong> <span id="courseDetails"></span>
+            </div>
+
+            <!-- Verification Section -->
+            <div class="form-section-title">🔐 Verification</div>
+
+            <div class="info-box">
+                We'll send verification codes to your email and mobile. Please enter them below.
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email OTP <span class="required">*</span></label>
+                    <input type="text" name="email_otp" id="emailOTP" placeholder="6-digit code" maxlength="6" pattern="[0-9]{6}" required>
+                    <button type="button" class="btn btn-link btn-sm" onclick="sendEmailOTP()" style="margin-top: 5px; padding: 0;">Send OTP</button>
+                </div>
+                <div class="form-group">
+                    <label>Mobile OTP <span class="required">*</span></label>
+                    <input type="text" name="mobile_otp" id="mobileOTP" placeholder="6-digit code" maxlength="6" pattern="[0-9]{6}" required>
+                    <button type="button" class="btn btn-link btn-sm" onclick="sendMobileOTP()" style="margin-top: 5px; padding: 0;">Send OTP</button>
+                </div>
+            </div>
+
+            <!-- Account Security -->
+            <div class="form-section-title">🔒 Account Security</div>
+
+            <div class="form-group">
+                <label>Password <span class="required">*</span></label>
+                <input type="password" name="password" id="password" placeholder="Minimum 8 characters" minlength="8" oninput="checkPasswordStrength(this.value)" required>
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="strengthBar"></div>
+                </div>
+                <small id="strengthText" style="color: #999; display: block; margin-top: 5px;"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password <span class="required">*</span></label>
+                <input type="password" name="confirm_password" id="confirmPassword" placeholder="Re-enter password" required>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="agreeTerms" name="agree_terms" required>
+                    I agree to the <a href="30-terms-privacy.html" target="_blank" style="color: #667eea; text-decoration: underline;">Terms & Conditions</a> and <a href="30-terms-privacy.html" target="_blank" style="color: #667eea; text-decoration: underline;">Privacy Policy</a> <span class="required">*</span>
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="agreeNewsletter" name="agree_newsletter">
+                    Send me updates about new courses and programs
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Complete Registration</button>
+
+            <div class="form-footer">
+                Already have an account? <a href="14-student-login.html">Login here</a><br>
+                <a href="15-member-login-selector.html">Back to Login Selection</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="../js/jquery.min.js"></script>
+    <script>
+        const courseInfo = {
+            1: { name: 'Basic Computer Literacy', duration: '6 weeks', price: 'Free' },
+            2: { name: 'Digital Skills & Internet', duration: '4 weeks', price: 'Free' },
+            3: { name: 'English Speaking Foundation', duration: '8 weeks', price: 'Free' },
+            4: { name: 'Professional Development', duration: '6 weeks', price: 'Free' },
+            5: { name: 'Skill Training Program', duration: '12 weeks', price: 'Free' }
+        };
+
+        function updateCourseInfo() {
+            const courseId = document.getElementById('courseId').value;
+            if (courseId && courseInfo[courseId]) {
+                const info = courseInfo[courseId];
+                document.getElementById('courseDetails').textContent = 
+                    `${info.name} (${info.duration}) - ${info.price}`;
+                document.getElementById('courseInfo').style.display = 'block';
+            } else {
+                document.getElementById('courseInfo').style.display = 'none';
+            }
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            if (password.length < 8) {
+                strengthBar.className = 'password-strength-bar';
+                strengthText.textContent = '';
+                return;
+            }
+
+            const hasUpper = /[A-Z]/.test(password);
+            const hasLower = /[a-z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSpecial = /[!@#$%^&*]/.test(password);
+
+            const strength = (hasUpper ? 1 : 0) + (hasLower ? 1 : 0) + (hasNumber ? 1 : 0) + (hasSpecial ? 1 : 0);
+
+            if (strength < 2) {
+                strengthBar.className = 'password-strength-bar weak';
+                strengthText.textContent = 'Weak - Add uppercase, numbers, or special characters';
+                strengthText.style.color = '#e74c3c';
+            } else if (strength < 3) {
+                strengthBar.className = 'password-strength-bar medium';
+                strengthText.textContent = 'Medium - Good password';
+                strengthText.style.color = '#f39c12';
+            } else {
+                strengthBar.className = 'password-strength-bar strong';
+                strengthText.textContent = 'Strong - Excellent password';
+                strengthText.style.color = '#27ae60';
+            }
+        }
+
+        function sendEmailOTP() {
+            const email = document.getElementById('email').value;
+            if (!email) {
+                showError('Please enter your email first');
+                return;
+            }
+
+            $.ajax({
+                url: '../api/students-api.php?action=send_email_otp',
+                type: 'POST',
+                dataType: 'json',
+                data: { email: email },
+                success: function(response) {
+                    if (response.status === 'success') {
+                        if (response.demo_otp) {
+                            document.getElementById('emailOTP').value = response.demo_otp;
+                        }
+                        showSuccess(response.message || 'OTP sent to your email');
+                    } else {
+                        showError(response.message || 'Failed to send OTP');
+                    }
+                },
+                error: function() {
+                    showError('Connection error. Please try again.');
+                }
+            });
+        }
+
+        function sendMobileOTP() {
+            const mobile = document.getElementById('mobile').value;
+            if (!mobile || mobile.length !== 10) {
+                showError('Please enter a valid 10-digit mobile number');
+                return;
+            }
+
+            $.ajax({
+                url: '../api/students-api.php?action=send_mobile_otp',
+                type: 'POST',
+                dataType: 'json',
+                data: { mobile: mobile },
+                success: function(response) {
+                    if (response.status === 'success') {
+                        if (response.demo_otp) {
+                            document.getElementById('mobileOTP').value = response.demo_otp;
+                        }
+                        showSuccess(response.message || 'OTP sent to your mobile');
+                    } else {
+                        showError(response.message || 'Failed to send OTP');
+                    }
+                },
+                error: function() {
+                    showError('Connection error. Please try again.');
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const course = params.get('course');
+            if (course && document.getElementById('courseId')) {
+                document.getElementById('courseId').value = course;
+                updateCourseInfo();
+            }
+        });
+
+        function handleStudentRegistration(event) {
+            event.preventDefault();
+
+            const formData = new FormData(document.getElementById('studentRegisterForm'));
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showError('Passwords do not match');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Registering...';
+
+            $.ajax({
+                url: '../api/students-api.php?action=register',
+                type: 'POST',
+                data: Object.fromEntries(formData),
+                dataType: 'json',
+                success: function(response) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Complete Registration';
+                    
+                    if (response.status === 'success') {
+                        showSuccess('Registration successful! Redirecting to login...');
+                        setTimeout(() => {
+                            window.location.href = '14-student-login.html';
+                        }, 2000);
+                    } else {
+                        showError(response.message || 'Registration failed');
+                    }
+                },
+                error: function() {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Complete Registration';
+                    showError('Connection error. Please try again later.');
+                }
+            });
+        }
+
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorMessage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showSuccess(message) {
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successMessage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+    <!-- Nayi Rahein - Services/Icons Section (Reusable on all pages) -->
+    <section class="ftco-section" style="margin-top: 40px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation-1"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Education for Underprivileged Children</h3>
+                            <p>We provide free education, school supplies, and scholarships to underprivileged children.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-charity"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Computer Training</h3>
+                            <p>Empowering 30 young minds every month with essential digital skills and coding knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Internship Program</h3>
+                            <p>Hands-on experience and real-world training to help build successful careers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

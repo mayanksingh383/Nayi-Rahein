@@ -1,0 +1,576 @@
+<!--
+Nayi Rahein NGO - Certificate Recovery & Replacement System
+Features: Online certificate recovery with OTP verification
+Allow users to get lost certificates online registered with mobile number
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Recovery - Nayi Rahein NGO</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: 'Overpass', sans-serif;
+        }
+        .recovery-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        .recovery-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .recovery-header h2 {
+            color: #78d5ef;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .recovery-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .step-line {
+            position: absolute;
+            top: 25px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            color: #999;
+            font-size: 18px;
+        }
+        .step.active .step-number {
+            background: #78d5ef;
+            color: white;
+        }
+        .step.completed .step-number {
+            background: #28a745;
+            color: white;
+        }
+        .step-label {
+            font-size: 12px;
+            color: #999;
+        }
+        .form-section {
+            margin-bottom: 30px;
+        }
+        .form-section h5 {
+            color: #78d5ef;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .form-section.active h5 {
+            display: block;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+        .otp-input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .otp-input:focus {
+            outline: none;
+            border-color: #78d5ef;
+            box-shadow: 0 0 10px rgba(120, 213, 239, 0.3);
+        }
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: #78d5ef;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5bb8d0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(120, 213, 239, 0.3);
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .otp-timer {
+            text-align: center;
+            margin: 10px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .timer-active {
+            color: #ff6b00;
+            font-weight: bold;
+        }
+        .certificate-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .certificate-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .certificate-item:hover {
+            background: #f0f8fc;
+        }
+        .certificate-item.selected {
+            background: #d1ecf1;
+            border-left: 4px solid #78d5ef;
+        }
+        .cert-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .cert-details {
+            font-size: 12px;
+            color: #999;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .button-group button {
+            flex: 1;
+        }
+        .success-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .success-box h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        .certificate-download {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+        .certificate-download:hover {
+            background: #218838;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #343a40;">
+        <div class="container">
+            <a class="navbar-brand" href="01-index.html"><strong>NAYI RAHEIN</strong> - Certificate Recovery</a>
+        </div>
+    </nav>
+
+    <div class="recovery-container">
+        <!-- Header -->
+        <div class="recovery-header">
+            <div class="recovery-icon">📜</div>
+            <h2>Certificate Recovery</h2>
+            <p>Recover your lost certificates online using mobile number & OTP</p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step-line"></div>
+            <div class="step completed" id="step1">
+                <div class="step-number">✓</div>
+                <div class="step-label">Mobile</div>
+            </div>
+            <div class="step active" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">OTP</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Select</div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Download</div>
+            </div>
+        </div>
+
+        <!-- Alert Box -->
+        <div id="alertBox"></div>
+
+        <!-- Step 1: Enter Mobile Number -->
+        <div class="form-section active" id="formStep1">
+            <h5>📱 Enter Your Mobile Number</h5>
+            <div class="form-group">
+                <label>Mobile Number (Registered with NGO)</label>
+                <input type="tel" class="form-control form-control-lg" id="mobileNumber" 
+                       placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}">
+            </div>
+            <button class="btn-action btn-primary" onclick="sendOTP()">Send OTP</button>
+        </div>
+
+        <!-- Step 2: Verify OTP -->
+        <div class="form-section" id="formStep2">
+            <h5>🔐 Enter OTP</h5>
+            <p style="color: #666; text-align: center; margin-bottom: 20px;">
+                We've sent an OTP to your registered mobile number
+            </p>
+            <div class="otp-input-group" id="otpInputs"></div>
+            <div class="otp-timer" id="otpTimer"></div>
+            <small style="display: block; text-align: center; color: #999;">
+                OTP expires in 10 minutes
+            </small>
+            <button class="btn-action btn-primary" style="margin-top: 20px;" onclick="verifyOTP()">Verify OTP</button>
+            <button class="btn-action btn-secondary" style="margin-top: 10px;" onclick="goBackToMobile()">Change Mobile</button>
+        </div>
+
+        <!-- Step 3: Select Certificate -->
+        <div class="form-section" id="formStep3">
+            <h5>📋 Select Certificate to Recover</h5>
+            <div class="certificate-list" id="certificateList">
+                <div style="padding: 20px; text-align: center; color: #999;">Loading certificates...</div>
+            </div>
+            <button class="btn-action btn-primary" style="margin-top: 20px;" onclick="selectCertificate()">Recover Selected Certificate</button>
+        </div>
+
+        <!-- Step 4: Certificate Recovery Confirmation -->
+        <div class="form-section" id="formStep4">
+            <div class="success-box">
+                <h4>✅ Certificate Recovery Initiated!</h4>
+                <p>Your certificate has been recovered and is ready for download.</p>
+                <div id="recoveredCertContainer"></div>
+                <a href="01-index.html" class="certificate-download">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+
+    <script>
+        let currentStep = 1;
+        let mobileNumber = '';
+        let otpCode = '';
+        let selectedCertificateId = '';
+        let otpTimer = null;
+
+        function showAlert(type, message) {
+            const alertBox = $('#alertBox');
+            alertBox.html(`<div class="alert alert-${type}">${message}</div>`);
+            alertBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function sendOTP() {
+            const mobile = $('#mobileNumber').val().trim();
+
+            if (!mobile || mobile.length !== 10) {
+                showAlert('error', '❌ Please enter a valid 10-digit mobile number');
+                return;
+            }
+
+            if (!/^\d+$/.test(mobile)) {
+                showAlert('error', '❌ Mobile number should contain only digits');
+                return;
+            }
+
+            mobileNumber = mobile;
+
+            $.ajax({
+                url: '../api/certificate-recovery-api.php?action=send_otp',
+                type: 'POST',
+                data: { mobile_number: mobile },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success') {
+                        goToStep(2);
+                        generateOTPInputs();
+                        startOTPTimer();
+                        if (response.demo_otp) {
+                            const digits = String(response.demo_otp).split('');
+                            $('#otpInputs .otp-input').each(function(idx) {
+                                if (digits[idx]) $(this).val(digits[idx]);
+                            });
+                        }
+                        showAlert('info', '📱 ' + (response.message || 'OTP sent to your mobile number. Valid for 10 minutes.'));
+                    } else {
+                        showAlert('error', '❌ ' + response.message);
+                    }
+                },
+                error: function() {
+                    showAlert('error', '❌ Error sending OTP. Please try again.');
+                }
+            });
+        }
+
+        function generateOTPInputs() {
+            const container = $('#otpInputs');
+            container.html('');
+            for (let i = 0; i < 6; i++) {
+                container.append(`<input type="text" class="otp-input" maxlength="1" 
+                    data-index="${i}" oninput="handleOTPInput(this)">`);
+            }
+        }
+
+        function handleOTPInput(input) {
+            if (input.value.length === 1 && /\d/.test(input.value)) {
+                const nextInput = $(input).next('.otp-input');
+                if (nextInput.length) {
+                    nextInput.focus();
+                }
+            }
+        }
+
+        function startOTPTimer() {
+            let timeLeft = 600; // 10 minutes
+            updateOTPTimer(timeLeft);
+
+            otpTimer = setInterval(function() {
+                timeLeft--;
+                updateOTPTimer(timeLeft);
+
+                if (timeLeft <= 0) {
+                    clearInterval(otpTimer);
+                    showAlert('error', '❌ OTP expired. Please request a new OTP.');
+                }
+            }, 1000);
+        }
+
+        function updateOTPTimer(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            const display = `${minutes}:${secs.toString().padStart(2, '0')}`;
+            $('#otpTimer').html(`<span class="timer-active">Expires in: ${display}</span>`);
+        }
+
+        function verifyOTP() {
+            const otpInputs = $('.otp-input');
+            const otp = Array.from(otpInputs).map(input => input.value).join('');
+
+            if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+                showAlert('error', '❌ Please enter a valid 6-digit OTP');
+                return;
+            }
+
+            otpCode = otp;
+
+            $.ajax({
+                url: '../api/certificate-recovery-api.php?action=verify_otp',
+                type: 'POST',
+                data: {
+                    mobile_number: mobileNumber,
+                    otp_code: otp
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success') {
+                        clearInterval(otpTimer);
+                        goToStep(3);
+                        loadCertificates();
+                    } else {
+                        showAlert('error', '❌ Invalid OTP. Please try again.');
+                    }
+                },
+                error: function() {
+                    showAlert('error', '❌ Error verifying OTP. Please try again.');
+                }
+            });
+        }
+
+        function loadCertificates() {
+            $.ajax({
+                url: '../api/certificate-recovery-api.php?action=get_certificates',
+                type: 'POST',
+                data: { mobile_number: mobileNumber },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success' && response.certificates.length > 0) {
+                        displayCertificates(response.certificates);
+                    } else {
+                        $('#certificateList').html('<div style="padding: 20px; text-align: center; color: #999;">No certificates found for your mobile number.</div>');
+                    }
+                },
+                error: function() {
+                    $('#certificateList').html('<div style="padding: 20px; text-align: center; color: #999;">Error loading certificates.</div>');
+                }
+            });
+        }
+
+        function displayCertificates(certificates) {
+            const list = $('#certificateList');
+            list.html('');
+
+            certificates.forEach(function(cert) {
+                const issueDate = new Date(cert.issue_date).toLocaleDateString('en-IN');
+                list.append(`
+                    <div class="certificate-item" onclick="selectCertificateItem(this, '${cert.id}')">
+                        <div class="cert-name">${cert.course_name}</div>
+                        <div class="cert-details">
+                            Certificate ID: ${cert.certificate_number}<br>
+                            Issued: ${issueDate} | Grade: ${cert.grade} | Marks: ${cert.obtained_marks}/${cert.total_marks}
+                        </div>
+                    </div>
+                `);
+            });
+        }
+
+        function selectCertificateItem(element, certId) {
+            $('.certificate-item').removeClass('selected');
+            $(element).addClass('selected');
+            selectedCertificateId = certId;
+        }
+
+        function selectCertificate() {
+            if (!selectedCertificateId) {
+                showAlert('error', '❌ Please select a certificate');
+                return;
+            }
+
+            $.ajax({
+                url: '../api/certificate-recovery-api.php?action=recover_certificate',
+                type: 'POST',
+                data: {
+                    certificate_id: selectedCertificateId,
+                    mobile_number: mobileNumber,
+                    request_type: 'recovery'
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success') {
+                        goToStep(4);
+                        displayRecoveredCertificate(response);
+                    } else {
+                        showAlert('error', '❌ ' + response.message);
+                    }
+                },
+                error: function() {
+                    showAlert('error', '❌ Error recovering certificate.');
+                }
+            });
+        }
+
+        function displayRecoveredCertificate(response) {
+            const container = $('#recoveredCertContainer');
+            container.html(`
+                <div style="margin: 20px 0;">
+                    <p><strong>Certificate Number:</strong> ${response.certificate_number}</p>
+                    <p><strong>Course:</strong> ${response.course_name}</p>
+                    <p><strong>Grade:</strong> ${response.grade}</p>
+                    <p><strong>Date:</strong> ${new Date(response.issue_date).toLocaleDateString('en-IN')}</p>
+                </div>
+                <a href="27-download-certificate.html?cert_id=${response.certificate_id}" class="certificate-download">
+                    📥 Download Certificate
+                </a>
+            `);
+        }
+
+        function goToStep(step) {
+            currentStep = step;
+            
+            // Hide all steps
+            $('.form-section').removeClass('active');
+            $('.step').removeClass('active').removeClass('completed');
+
+            // Show current step
+            $('#formStep' + step).addClass('active');
+
+            // Update step indicators
+            for (let i = 1; i < step; i++) {
+                $('#step' + i).addClass('completed');
+            }
+            $('#step' + step).addClass('active');
+        }
+
+        function goBackToMobile() {
+            clearInterval(otpTimer);
+            goToStep(1);
+            $('#mobileNumber').val('');
+            $('#alertBox').html('');
+        }
+    </script>
+</body>
+</html>

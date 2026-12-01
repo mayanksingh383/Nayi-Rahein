@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Login - Nayi Rahein NGO</title>
+    <meta name="description" content="Login to your Nayi Rahein NGO member account. Access your dashboard, certificates, and member benefits.">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .login-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h2 {
+            color: #78d5ef;
+            font-weight: bold;
+        }
+        .form-group label {
+            font-weight: 500;
+            color: #333;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 10px;
+            background-color: #78d5ef;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .btn-login:hover {
+            background-color: #5ab6cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(120, 213, 239, 0.3);
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .register-link p {
+            color: #666;
+        }
+        .register-link a {
+            color: #78d5ef;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #343a40;">
+        <div class="container">
+            <a class="navbar-brand" href="01-index.html">NAYI RAHEIN</a>
+        </div>
+    </nav>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Member Login</h2>
+            <p>Access your account</p>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <form id="loginForm" method="POST">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required placeholder="Enter your password">
+            </div>
+
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="rememberMe" name="remember">
+                <label class="form-check-label" for="rememberMe">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="register-link">
+            <p>Don't have an account? <a href="16-member-register.html">Register here</a></p>
+            <p><a href="31-forgot-password.html">Forgot your password?</a></p>
+        </div>
+    </div>
+
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var email = $('#email').val();
+                var password = $('#password').val();
+                var alertBox = $('#alertBox');
+
+                $.ajax({
+                    type: 'POST',
+                    url: '../api/members-api.php?action=login',
+                    data: {
+                        email: email,
+                        password: password
+                    },
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.status === 'success') {
+                            alertBox.html('<div class="alert alert-success">Login successful! Redirecting...</div>');
+                            setTimeout(function() {
+                                window.location.href = '26-member-dashboard.html';
+                            }, 1500);
+                        } else {
+                            alertBox.html('<div class="alert alert-error">' + response.message + '</div>');
+                        }
+                    },
+                    error: function() {
+                        alertBox.html('<div class="alert alert-error">An error occurred. Please try again.</div>');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Nayi Rahein - Services/Icons Section (Reusable on all pages) -->
+    <!-- यह section सभी pages पर दिखेगा -->
+    <section class="ftco-section" style="margin-top: 40px;">
+        <div class="container">
+            <div class="row">
+                <!-- Icon 1: Education -->
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3">
+                            <span class="flaticon-donation-1"></span>
+                        </div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Education for Underprivileged Children</h3>
+                            <p>"Building a Brighter Future Through Education"
+                              We provide free education, school supplies, and scholarships to underprivileged children, ensuring they get 
+                              the opportunity to learn, grow, and secure a better future..</p>
+                        </div>
+                    </div>      
+                </div>
+                
+                <!-- Icon 2: Computer Training -->
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3">
+                            <span class="flaticon-charity"></span>
+                        </div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Computer Training for Underprivileged Students</h3>
+                            <p>"Empowering 30 Young Minds Every Month with Digital Skills"
+                              At Nayi Rahein, we believe that financial constraints should never be a barrier to learning. Every month, we 
+                              select 30 underprivileged students from schools and provide them with a 3-month intensive computer training course.
+                               This program equips them with essential digital skills, including basic computer operations, 
+                              coding, and internet literacy, ensuring they are prepared for a tech-driven future..</p>
+                        </div>
+                    </div>      
+                </div>
+                
+                <!-- Icon 3: Internship -->
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3">
+                            <span class="flaticon-donation"></span>
+                        </div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Internship Program</h3>
+                            <p>"Hands-On Experience for a Better Future"
+                              We offer free internship opportunities for students and young professionals, providing practical training, skill development,
+                               and real-world experience to help them build successful careers.</p>
+                        </div>
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Services/Icons Section -->
+</body>
+</html>

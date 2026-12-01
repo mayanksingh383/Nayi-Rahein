@@ -1,0 +1,466 @@
+<!--
+Nayi Rahein NGO - Membership Payment Page
+Features: Online membership registration with payment
+Membership Fee: ₹500 for 1 year
+After payment: ID card generation with photo, blood group, contact details
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Membership - Blood Donation Registration - Nayi Rahein</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: 'Overpass', sans-serif;
+        }
+        .membership-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+        .membership-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .membership-header h2 {
+            color: #78d5ef;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .membership-fee {
+            text-align: center;
+            font-size: 36px;
+            color: #28a745;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .membership-duration {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #78d5ef;
+        }
+        .form-section h5 {
+            color: #78d5ef;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+        }
+        .photo-upload {
+            border: 2px dashed #78d5ef;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .photo-upload:hover {
+            background-color: #f0f8fc;
+            border-color: #5bb8d0;
+        }
+        .photo-preview {
+            margin-top: 20px;
+            max-width: 200px;
+            max-height: 250px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .btn-membership {
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .btn-membership:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .benefits-section {
+            background: #f0f8fc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+        }
+        .benefits-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        .benefits-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        .ngo-address-info {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #ff6b00;
+        }
+        .ngo-address-info h6 {
+            color: #ff6b00;
+            margin-bottom: 10px;
+        }
+        .form-row-cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #343a40;">
+        <div class="container">
+            <a class="navbar-brand" href="01-index.html"><strong>NAYI RAHEIN</strong> - Membership</a>
+        </div>
+    </nav>
+
+    <div class="membership-container">
+        <!-- Header -->
+        <div class="membership-header">
+            <h2>💳 NGO Membership Registration</h2>
+            <p style="font-size: 16px; color: #666;">Become an official member and receive ID card</p>
+        </div>
+
+        <!-- Membership Fee -->
+        <div style="text-align: center; background: #f0f8fc; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+            <div class="membership-fee">₹500</div>
+            <div class="membership-duration">Valid for 1 Year</div>
+            <small style="color: #666;">After payment, you'll receive an ID card with your details</small>
+        </div>
+
+        <!-- Benefits -->
+        <div class="benefits-section">
+            <h5>✨ Member Benefits:</h5>
+            <ul class="benefits-list">
+                <li>Exclusive NGO ID Card with photograph</li>
+                <li>Membership certificate</li>
+                <li>Access to all NGO programs</li>
+                <li>Priority registration for courses</li>
+                <li>Member-only events and workshops</li>
+                <li>Blood group information on ID card</li>
+                <li>Professional ID card design</li>
+            </ul>
+        </div>
+
+        <!-- Alert Box -->
+        <div id="alertBox"></div>
+
+        <!-- Membership Form -->
+        <form id="membershipForm" enctype="multipart/form-data">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h5>👤 Personal Information</h5>
+                
+                <div class="form-row-cols">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span style="color: red;">*</span></label>
+                        <input type="text" class="form-control" id="fullName" name="full_name" required 
+                               placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address <span style="color: red;">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" required 
+                               placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div class="form-row-cols">
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number <span style="color: red;">*</span></label>
+                        <input type="tel" class="form-control" id="mobile" name="mobile" required 
+                               placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}">
+                    </div>
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group <span style="color: red;">*</span></label>
+                        <select class="form-control" id="bloodGroup" name="blood_group" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Contact Address <span style="color: red;">*</span></label>
+                    <textarea class="form-control" id="address" name="address" rows="3" required 
+                              placeholder="Enter full address"></textarea>
+                </div>
+            </div>
+
+            <!-- Photograph Section -->
+            <div class="form-section">
+                <h5>📸 Photograph (For ID Card)</h5>
+                <p style="color: #666; font-size: 14px;">Upload a clear passport-size photograph (JPG/PNG, max 2MB)</p>
+                
+                <div class="photo-upload" id="photoUploadArea">
+                    <div style="font-size: 40px;">📷</div>
+                    <div style="margin-top: 10px;">Click to upload or drag & drop</div>
+                    <small style="color: #999;">Recommended: 300x400px, JPG/PNG</small>
+                    <input type="file" id="photograph" name="photograph" accept="image/*" style="display: none;" required>
+                </div>
+                <img id="photoPreview" class="photo-preview" style="display: none;">
+            </div>
+
+            <!-- NGO Address Display Section -->
+            <div class="form-section">
+                <h5>📍 NGO Address (Will appear on ID Card)</h5>
+                <div class="ngo-address-info">
+                    <h6>Nayi Rahein NGO</h6>
+                    <p style="margin: 0;">Registration No. 2560</p>
+                    <p style="margin: 0;">A Non-Government Organisation</p>
+                    <p style="margin: 0; margin-top: 10px;">
+                        <strong>Your digital ID card will include:</strong><br>
+                        ✓ Your photograph<br>
+                        ✓ Your blood group<br>
+                        ✓ Your mobile & email<br>
+                        ✓ NGO registration details<br>
+                        ✓ Unique membership number
+                    </p>
+                </div>
+                <div class="form-check" style="margin-top: 15px;">
+                    <input type="checkbox" class="form-check-input" id="ngoAddressConfirm" required>
+                    <label class="form-check-label" for="ngoAddressConfirm">
+                        I confirm that NGO address will be printed on my ID card
+                    </label>
+                </div>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="form-section">
+                <h5>✓ Terms & Conditions</h5>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                    <label class="form-check-label" for="agreeTerms">
+                        I agree to the membership terms and conditions. Membership is valid for 1 year from the date of payment.
+                    </label>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-membership" id="submitBtn">
+                💳 Proceed to Payment - ₹500
+            </button>
+        </form>
+
+        <!-- Information Footer -->
+        <div style="margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px; border-left: 4px solid #78d5ef;">
+            <h6 style="color: #78d5ef; margin-bottom: 10px;">ℹ️ Important Information:</h6>
+            <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #666;">
+                <li>Your ID card will be generated immediately after successful payment</li>
+                <li>Download and print your ID card from the confirmation page</li>
+                <li>For misplaced certificates later, you can recover them online using your mobile number + OTP</li>
+                <li>Your photograph and blood group will be stored securely</li>
+                <li>Membership renewal reminder will be sent before expiry</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hidden Razorpay Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+
+    <script>
+        // Photo upload handling
+        const photoUploadArea = document.getElementById('photoUploadArea');
+        const photographInput = document.getElementById('photograph');
+        const photoPreview = document.getElementById('photoPreview');
+
+        photoUploadArea.addEventListener('click', () => {
+            photographInput.click();
+        });
+
+        photographInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.size <= 2 * 1024 * 1024) { // 2MB limit
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoPreview.src = e.target.result;
+                    photoPreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('File size must be less than 2MB');
+                photographInput.value = '';
+            }
+        });
+
+        // Drag and drop
+        photoUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            photoUploadArea.style.backgroundColor = '#f0f8fc';
+        });
+
+        photoUploadArea.addEventListener('dragleave', () => {
+            photoUploadArea.style.backgroundColor = 'transparent';
+        });
+
+        photoUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            photoUploadArea.style.backgroundColor = 'transparent';
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                photographInput.files = files;
+                const event = new Event('change', { bubbles: true });
+                photographInput.dispatchEvent(event);
+            }
+        });
+
+        // Form submission
+        $('#membershipForm').on('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const alertBox = $('#alertBox');
+
+            // Validate
+            if (!document.getElementById('photograph').files.length) {
+                alertBox.html('<div class="alert alert-error">❌ Please upload a photograph</div>');
+                return false;
+            }
+
+            if (!$('#agreeTerms').is(':checked')) {
+                alertBox.html('<div class="alert alert-error">❌ Please accept terms and conditions</div>');
+                return false;
+            }
+
+            // Submit to payment
+            $.ajax({
+                url: '../api/membership-api.php?action=initiate_payment',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success') {
+                        if (response.demo_mode || typeof Razorpay === 'undefined') {
+                            alertBox.html('<div class="alert" style="background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;">✅ Order created (' + response.order_id + '). Completing local membership payment and generating ID card...</div>');
+                            setTimeout(function() {
+                                verifyPayment({
+                                    razorpay_payment_id: 'pay_demo_' + Date.now(),
+                                    razorpay_signature: 'demo_sig'
+                                }, response.order_id, response.member_data);
+                            }, 800);
+                            return;
+                        }
+                        // Initiate Razorpay payment
+                        const options = {
+                            key: response.razorpay_key || 'YOUR_RAZORPAY_KEY_ID',
+                            amount: response.amount,
+                            currency: 'INR',
+                            order_id: response.order_id,
+                            name: 'Nayi Rahein NGO Membership',
+                            description: 'Annual Membership - ₹500',
+                            image: '../NR.jpg',
+                            prefill: {
+                                name: $('#fullName').val(),
+                                email: $('#email').val(),
+                                contact: $('#mobile').val()
+                            },
+                            handler: function(razorpay_response) {
+                                verifyPayment(razorpay_response, response.order_id, response.member_data);
+                            },
+                            theme: {
+                                color: '#78d5ef'
+                            }
+                        };
+
+                        const rzp = new Razorpay(options);
+                        rzp.open();
+                    } else {
+                        alertBox.html('<div class="alert alert-error">❌ ' + response.message + '</div>');
+                    }
+                },
+                error: function() {
+                    alertBox.html('<div class="alert alert-error">❌ Error initiating payment. Please try again.</div>');
+                }
+            });
+        });
+
+        function verifyPayment(razorpay_response, order_id, member_data) {
+            $.ajax({
+                url: '../api/membership-api.php?action=verify_payment',
+                type: 'POST',
+                data: {
+                    razorpay_order_id: order_id,
+                    razorpay_payment_id: razorpay_response.razorpay_payment_id,
+                    razorpay_signature: razorpay_response.razorpay_signature,
+                    member_data: member_data
+                },
+                dataType: 'json',
+                success: function(response) {
+                    if (response.status === 'success') {
+                        // Redirect to ID card generation
+                        window.location.href = '20-membership-idcard.html?membership_id=' + response.membership_id;
+                    } else {
+                        alert('❌ Payment verification failed. Please contact support.');
+                    }
+                },
+                error: function() {
+                    alert('❌ Error verifying payment. Please try again.');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

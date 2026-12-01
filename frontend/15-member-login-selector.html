@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Login - Nayi Rahein NGO</title>
+    <link href="../NR.jpg" rel="icon">
+    <link href="https://fonts.googleapis.com/css?family=Dosis:200,300,400,500,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Overpass:300,400,400i,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Overpass', sans-serif;
+        }
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            padding: 50px;
+            margin: 20px;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .login-header h1 {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .login-header p {
+            color: #999;
+            font-size: 14px;
+        }
+        .login-type-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .login-type-btn {
+            flex: 1;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        .login-type-btn:hover {
+            border-color: #667eea;
+            background-color: #f5f7ff;
+            transform: translateY(-2px);
+        }
+        .login-type-btn.active {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .login-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.1);
+        }
+        .form-group input::placeholder {
+            color: #999;
+        }
+        .password-strength {
+            margin-top: 8px;
+            height: 5px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .password-strength-bar {
+            height: 100%;
+            background: #e0e0e0;
+            transition: all 0.3s ease;
+            width: 0%;
+        }
+        .password-strength-bar.weak {
+            background: #f44336;
+            width: 33%;
+        }
+        .password-strength-bar.medium {
+            background: #ff9800;
+            width: 66%;
+        }
+        .password-strength-bar.strong {
+            background: #4caf50;
+            width: 100%;
+        }
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            color: #666;
+        }
+        .checkbox-group input {
+            margin-right: 8px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        .form-footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .form-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .loading {
+            display: none;
+        }
+        .loading::after {
+            content: "";
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .terms-link {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+            .login-header h1 {
+                font-size: 24px;
+            }
+            .login-type-btn {
+                padding: 15px;
+                font-size: 14px;
+            }
+            .login-icon {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🎓 Member Login</h1>
+            <p>Select your account type to continue</p>
+        </div>
+
+        <div class="login-type-selector">
+            <button class="login-type-btn active" data-type="member" onclick="selectType('member')">
+                <span class="login-icon">👤</span>
+                <span>Member Login</span>
+            </button>
+            <button class="login-type-btn" data-type="student" onclick="selectType('student')">
+                <span class="login-icon">🎓</span>
+                <span>Student Login</span>
+            </button>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <!-- Member Login Form -->
+        <form id="memberLoginForm" onsubmit="handleMemberLogin(event)">
+            <div class="form-group">
+                <label for="memberEmail">Email Address</label>
+                <input type="email" id="memberEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="memberPassword">Password</label>
+                <input type="password" id="memberPassword" name="password" placeholder="Enter your password" required>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="memberRemember" name="remember">
+                    Remember me
+                </label>
+            </div>
+            <button type="submit" class="submit-btn">
+                <span id="memberLoginBtnText">Login as Member</span>
+                <span class="loading" id="memberLoading"></span>
+            </button>
+            <div class="form-footer">
+                Don't have an account? <a href="16-member-register.html">Register here</a>
+            </div>
+        </form>
+
+        <!-- Student Login Form (Hidden by default) -->
+        <form id="studentLoginForm" style="display: none;" onsubmit="handleStudentLogin(event)">
+            <div class="form-group">
+                <label for="studentEmail">Email Address</label>
+                <input type="email" id="studentEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="studentPassword">Password</label>
+                <input type="password" id="studentPassword" name="password" placeholder="Enter your password" required>
+            </div>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="studentRemember" name="remember">
+                    Remember me
+                </label>
+            </div>
+            <button type="submit" class="submit-btn">
+                <span id="studentLoginBtnText">Login as Student</span>
+                <span class="loading" id="studentLoading"></span>
+            </button>
+            <div class="form-footer">
+                New student? <a href="13-student-register.html">Register for courses</a>
+            </div>
+        </form>
+
+        <div class="text-center mt-3" style="font-size:13px;">
+            <a href="19-membership-payment.html" class="mr-2">💳 Get Membership ID Card</a> •
+            <a href="21-membership-certificate-recovery.html" class="mx-2">🏆 Certificate Recovery</a> •
+            <a href="31-forgot-password.html" class="ml-2">🔑 Reset Password</a>
+        </div>
+        <a href="01-index.html" class="back-link">← Back to Home</a>
+    </div>
+
+    <script src="../js/jquery.min.js"></script>
+    <script>
+        let currentType = 'member';
+
+        function selectType(type) {
+            currentType = type;
+            
+            // Update button styles
+            document.querySelectorAll('.login-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-type="${type}"]`).classList.add('active');
+
+            // Show/hide forms
+            if (type === 'member') {
+                document.getElementById('memberLoginForm').style.display = 'block';
+                document.getElementById('studentLoginForm').style.display = 'none';
+            } else {
+                document.getElementById('memberLoginForm').style.display = 'none';
+                document.getElementById('studentLoginForm').style.display = 'block';
+            }
+
+            // Clear messages
+            clearMessages();
+        }
+
+        function clearMessages() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function showError(message) {
+            clearMessages();
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorMessage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function showSuccess(message) {
+            clearMessages();
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successMessage').style.display = 'block';
+        }
+
+        function handleMemberLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('memberEmail').value;
+            const password = document.getElementById('memberPassword').value;
+            const remember = document.getElementById('memberRemember').checked;
+
+            const loading = document.getElementById('memberLoading');
+            loading.style.display = 'inline-block';
+
+            $.ajax({
+                url: '../api/members-api.php?action=login',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    email: email,
+                    password: password,
+                    remember: remember ? 1 : 0
+                },
+                success: function(response) {
+                    loading.style.display = 'none';
+                    if (response.status === 'success') {
+                        showSuccess('Login successful! Redirecting to dashboard...');
+                        setTimeout(() => {
+                            window.location.href = '26-member-dashboard.html';
+                        }, 1500);
+                    } else {
+                        showError(response.message || 'Login failed. Please try again.');
+                    }
+                },
+                error: function() {
+                    loading.style.display = 'none';
+                    showError('Connection error. Please try again later.');
+                }
+            });
+        }
+
+        function handleStudentLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('studentEmail').value;
+            const password = document.getElementById('studentPassword').value;
+            const remember = document.getElementById('studentRemember').checked;
+
+            const loading = document.getElementById('studentLoading');
+            loading.style.display = 'inline-block';
+
+            $.ajax({
+                url: '../api/students-api.php?action=login',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    email: email,
+                    password: password,
+                    remember: remember ? 1 : 0
+                },
+                success: function(response) {
+                    loading.style.display = 'none';
+                    if (response.status === 'success') {
+                        showSuccess('Student login successful! Redirecting...');
+                        setTimeout(() => {
+                            window.location.href = '25-student-dashboard.html';
+                        }, 1500);
+                    } else {
+                        showError(response.message || 'Login failed. Please try again.');
+                    }
+                },
+                error: function() {
+                    loading.style.display = 'none';
+                    showError('Connection error. Please try again later.');
+                }
+            });
+        }
+
+        // Load remembered email
+        window.addEventListener('load', () => {
+            const rememberedEmail = localStorage.getItem('rememberedEmail');
+            if (rememberedEmail) {
+                document.getElementById('memberEmail').value = rememberedEmail;
+            }
+        });
+    </script>
+
+    <!-- Nayi Rahein - Services/Icons Section (Reusable on all pages) -->
+    <section class="ftco-section" style="margin-top: 40px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation-1"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Education for Underprivileged Children</h3>
+                            <p>We provide free education, school supplies, and scholarships to underprivileged children.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-charity"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Computer Training</h3>
+                            <p>Empowering 30 young minds every month with essential digital skills and coding knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Internship Program</h3>
+                            <p>Hands-on experience and real-world training to help build successful careers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

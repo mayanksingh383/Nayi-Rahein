@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoDaddy Setup - Nayi Rahein NGO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .step-content {
+            display: inline-block;
+            vertical-align: top;
+            width: calc(100% - 45px);
+        }
+        .step h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .step p {
+            color: #666;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        .error-box {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f5c6cb;
+        }
+        .table-responsive {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        table th {
+            background: #667eea;
+            color: white;
+        }
+        table tbody tr:nth-child(odd) {
+            background: #f9f9f9;
+        }
+        .button-group {
+            margin: 20px 0;
+            text-align: center;
+        }
+        .btn {
+            padding: 12px 25px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .checklist {
+            list-style: none;
+            margin: 15px 0;
+        }
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .checklist li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 GoDaddy Setup Guide</h1>
+            <p>Nayi Rahein NGO - Complete Installation</p>
+        </div>
+
+        <!-- Section 1: Pre-requisites -->
+        <div class="section">
+            <h2>✅ पहले यह तैयार करो</h2>
+            <div class="step">
+                <span class="step-number">1</span>
+                <div class="step-content">
+                    <h3>GoDaddy Account तैयार करो</h3>
+                    <p>✓ Domain name (example.in)</p>
+                    <p>✓ Hosting Plan (Shared होस्टिंग ठीक है)</p>
+                    <p>✓ cPanel access</p>
+                </div>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span>
+                <div class="step-content">
+                    <h3>Database बनाओ</h3>
+                    <p><strong>GoDaddy cPanel में:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>MySQL Databases पर क्लिक करो</li>
+                        <li>New Database बनाओ (नाम: nayirahei_db)</li>
+                        <li>नया MySQL User बनाओ</li>
+                        <li>User को Database पर ALL PRIVILEGES दो</li>
+                    </ul>
+                    <p style="margin-top: 10px; color: #d9534f;"><strong>⚠️ ये 3 चीजें note करो:</strong></p>
+                    <div class="code">
+DB_USER = ___________
+DB_PASS = ___________  
+DB_NAME = ___________
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: File Upload -->
+        <div class="section">
+            <h2>📤 Files को GoDaddy में Upload करो</h2>
+            <div class="step">
+                <span class="step-number">3</span>
+                <div class="step-content">
+                    <h3>FTP/File Manager से Upload करो</h3>
+                    <p><strong>विकल्प A: File Manager (आसान)</strong></p>
+                    <ul style="margin-left: 20px; margin: 10px 0;">
+                        <li>cPanel → File Manager</li>
+                        <li>public_html folder खोलो</li>
+                        <li>सब files और folders upload करो</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>विकल्प B: FTP (faster)</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>FileZilla download करो</li>
+                        <li>cPanel से FTP credentials copy करो</li>
+                        <li>Connect करके सब files upload करो</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Configuration -->
+        <div class="section">
+            <h2>⚙️ Configuration Setup करो</h2>
+            <div class="highlight">
+                <strong>महत्वपूर्ण:</strong> यह step ज़रूरी है! अगर यह गलत है तो website काम नहीं करेगी।
+            </div>
+            <div class="step">
+                <span class="step-number">4</span>
+                <div class="step-content">
+                    <h3>config.php को edit करो</h3>
+                    <p>File: <code>backend/config.php</code></p>
+                    <p>GoDaddy cPanel File Manager में खोलो और यह lines बदलो:</p>
+                    <div class="code">
+define('DB_HOST', 'localhost');  <-- यही रखो
+define('DB_USER', 'आपका_db_user');     <-- ऊपर जो note किया था
+define('DB_PASS', 'आपका_password');    <-- ऊपर जो note किया था
+define('DB_NAME', 'आपका_db_name');     <-- ऊपर जो note किया था
+define('SITE_URL', 'https://yoursite.in/');  <-- अपना domain डालो
+define('ADMIN_EMAIL', 'your@email.com');     <-- अपना email
+                    </div>
+                </div>
+            </div>
+            <div class="step">
+                <span class="step-number">5</span>
+                <div class="step-content">
+                    <h3>Email Configuration (Optional लेकिन recommended)</h3>
+                    <p>backend/config.php में email settings भी update करो:</p>
+                    <div class="code">
+define('SMTP_HOST', 'smtp.gmail.com');
+define('SMTP_USER', 'your.email@gmail.com');
+define('SMTP_PASS', 'your_app_password_16_chars');
+                    </div>
+                    <p style="margin-top: 10px;">Gmail App Password बनाने के लिए: <a href="https://myaccount.google.com/apppasswords" target="_blank">यहाँ क्लिक करो</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Database Setup -->
+        <div class="section">
+            <h2>🗄️ Database को Setup करो</h2>
+            <div class="step">
+                <span class="step-number">6</span>
+                <div class="step-content">
+                    <h3>phpMyAdmin में SQL चलाओ</h3>
+                    <p><strong>cPanel → phpMyAdmin:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>अपना database select करो (nayirahei_db)</li>
+                        <li>"SQL" tab पर क्लिक करो</li>
+                        <li>नीचे दिया गया SQL paste करो और "Go" दबाओ</li>
+                    </ul>
+                    <p style="margin-top: 15px; color: #d9534f;"><strong>फ़ाइल: /config/database-complete.sql को open करके पूरा SQL copy-paste करो</strong></p>
+                    <div class="success">
+                        ✓ Database tables automatically बन जाएगी<br>
+                        ✓ Sample admin user = superadmin / password123 (आगे change करना!)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Verification -->
+        <div class="section">
+            <h2>✔️ सब कुछ काम कर रहा है यह check करो</h2>
+            <div class="highlight">
+                अब browser में अपना domain खोलो और यह सब कुछ test करो:
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>URL / Path</th>
+                            <th>Test करने के लिए</th>
+                            <th>Expected Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Homepage</strong></td>
+                            <td>https://yoursite.in/</td>
+                            <td>Browser में खोलो</td>
+                            <td>Home page show हो</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Admin Login</strong></td>
+                            <td>/admin/login.php</td>
+                            <td>superadmin / password123</td>
+                            <td>Admin panel खुले</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Member Login</strong></td>
+                            <td>/members/login.php</td>
+                            <td>कोई sample member बना लो</td>
+                            <td>Member dashboard खुले</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Student Courses</strong></td>
+                            <td>/students/online-courses.php</td>
+                            <td>Student login के बाद</td>
+                            <td>Courses list show हो</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Government Panel</strong></td>
+                            <td>/students/govt-login.php</td>
+                            <td>Government official login</td>
+                            <td>Login form show हो</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Certificates</strong></td>
+                            <td>/members/certificates.php</td>
+                            <td>Member login के बाद</td>
+                            <td>Certificate files list</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Donations</strong></td>
+                            <td>/members/donations.php</td>
+                            <td>Member login के बाद</td>
+                            <td>Donation history show हो</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Internship</strong></td>
+                            <td>/internship/</td>
+                            <td>Browser में खोलो</td>
+                            <td>Internship page show हो</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section 6: Important Changes -->
+        <div class="section" style="background: #fff3cd; border-left-color: #ffc107;">
+            <h2>🔒 Production Security (ज़रूरी!)</h2>
+            <div class="step">
+                <span class="step-number">7</span>
+                <div class="step-content">
+                    <h3>Admin Password बदलो</h3>
+                    <ul style="margin-left: 20px;">
+                        <li>Admin login करो: superadmin / password123</li>
+                        <li>Profile → Change Password</li>
+                        <li>एक मजबूत password बनाओ (12+ characters)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="step">
+                <span class="step-number">8</span>
+                <div class="step-content">
+                    <h3>Sensitive Files को Protect करो</h3>
+                    <p>cPanel File Manager में:</p>
+                    <ul style="margin-left: 20px;">
+                        <li><code>backend/</code> folder पर right-click</li>
+                        <li>Change Permissions → 755 set करो</li>
+                        <li><code>config.php</code> को 600 set करो</li>
+                        <li><code>.htaccess</code> check करो (auto-protect)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: If Something goes Wrong -->
+        <div class="section" style="background: #f8d7da; border-left-color: #f5c6cb;">
+            <h2>❌ अगर कुछ गलत हो तो?</h2>
+            <ul class="checklist">
+                <li><strong>White Page / 500 Error:</strong> PHP error_log check करो (cPanel → Errors)</li>
+                <li><strong>"Database Connection Failed":</strong> config.php की DB credentials check करो</li>
+                <li><strong>"File Not Found":</strong> .htaccess corrupt हो सकता है - नया बना लो</li>
+                <li><strong>Login काम नहीं कर रहा:</strong> Database में admin_users table check करो</li>
+                <li><strong>SSL/HTTPS Issue:</strong> GoDaddy SSL setup करो (usually automatic)</li>
+            </ul>
+        </div>
+
+        <!-- Section 8: Testing Checklist -->
+        <div class="section">
+            <h2>📋 Final Testing Checklist</h2>
+            <ul class="checklist">
+                <li>Homepage load हो रहा है ✓</li>
+                <li>Admin login काम कर रहा है ✓</li>
+                <li>Member registration काम कर रहा है ✓</li>
+                <li>Student course enrollment काम कर रहा है ✓</li>
+                <li>Government panel accessible है ✓</li>
+                <li>Certificate generation काम कर रहा है ✓</li>
+                <li>Donation payment working है ✓</li>
+                <li>All pages mobile-friendly दिख रहे हैं ✓</li>
+                <li>HTTPS/SSL active है ✓</li>
+                <li>Emails भेज रहा है (optional) ✓</li>
+            </ul>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="button-group">
+            <a href="#" class="btn btn-success" onclick="document.getElementById('sql-content').scrollIntoView();">📊 Database SQL देखो</a>
+            <a href="https://support.godaddy.com" class="btn btn-primary" target="_blank">GoDaddy Support</a>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #e7f3ff; border-radius: 10px; border-left: 5px solid #2196F3;">
+            <h3 style="color: #1565c0; margin-bottom: 10px;">💡 अगर और मदद चाहिए:</h3>
+            <p style="color: #424242; line-height: 1.8;">
+                <strong>सब कुछ ठीक से काम करना चाहिए!</strong> लेकिन अगर कोई issue हो तो:<br><br>
+                1. GoDaddy error logs check करो<br>
+                2. phpMyAdmin में database structure verify करो<br>
+                3. Browser console में JavaScript errors देखो<br>
+                4. Network tab में failed requests check करो
+            </p>
+        </div>
+    </div>
+</body>
+</html>

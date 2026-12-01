@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - NAYI RAHEIN NGO</title>
+  <link href="../NR.jpg" rel="icon">
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { background: #f5f7fa; font-family: 'Overpass', sans-serif; }
+    .sidebar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 28px; border-radius: 12px; margin-bottom: 24px; }
+    .sidebar a { display: block; color: white; padding: 10px 12px; border-radius: 6px; margin-bottom: 6px; text-decoration: none; }
+    .sidebar a:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .main-card { background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 5px 18px rgba(0,0,0,0.08); margin-bottom: 24px; }
+    .course-box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .stat-pill { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border-radius: 10px; padding: 18px; text-align: center; }
+    .stat-pill h3 { margin: 0; color: #fff; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: #343a40;">
+    <div class="container">
+      <a class="navbar-brand" href="01-index.html">NAYI RAHEIN — Student Portal</a>
+      <div class="ml-auto">
+        <a href="03-courses.html" class="btn btn-outline-light btn-sm mr-2">Browse Courses</a>
+        <button class="btn btn-danger btn-sm" onclick="logoutStudent()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-4" id="portalContent" style="display:none;">
+    <div class="row">
+      <div class="col-lg-3">
+        <div class="sidebar">
+          <h5 id="studentName">Student</h5>
+          <p style="font-size:13px; opacity:0.9;" id="studentEmail"></p>
+          <hr style="border-color:rgba(255,255,255,0.25);">
+          <a href="#coursesSection">📚 My Courses</a>
+          <a href="#certsSection">🏆 Certificates</a>
+          <a href="21-membership-certificate-recovery.html">🔍 Recover Certificate</a>
+          <a href="04-internship.html">💼 Internship Program</a>
+          <a href="01-index.html">🏠 Main Website</a>
+        </div>
+      </div>
+
+      <div class="col-lg-9">
+        <div class="row mb-4">
+          <div class="col-4"><div class="stat-pill"><h3 id="enrolledCount">0</h3><small>Enrolled Courses</small></div></div>
+          <div class="col-4"><div class="stat-pill"><h3 id="completedCount">0</h3><small>Completed</small></div></div>
+          <div class="col-4"><div class="stat-pill"><h3 id="certCount">0</h3><small>Certificates</small></div></div>
+        </div>
+
+        <div class="main-card" id="coursesSection">
+          <h4 class="mb-3" style="color:#667eea;">📚 Available &amp; Enrolled Courses</h4>
+          <div id="coursesList"></div>
+        </div>
+
+        <div class="main-card" id="certsSection">
+          <h4 class="mb-3" style="color:#667eea;">🏆 My Certificates</h4>
+          <div id="certsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-5 text-center" id="authPrompt" style="display:none;">
+    <div class="main-card mx-auto" style="max-width:480px;">
+      <h3>Student Login Required</h3>
+      <p class="text-muted">Please log in to view your enrolled courses and certificates.</p>
+      <a href="14-student-login.html" class="btn btn-primary mr-2">Student Login</a>
+      <a href="13-student-register.html" class="btn btn-outline-primary">Register</a>
+    </div>
+  </div>
+
+  <script src="../js/jquery.min.js"></script>
+  <script>
+    function loadDashboard() {
+      $.getJSON('../api/students-api.php?action=dashboard')
+        .done(function(res) {
+          if (res.status !== 'success') { $('#authPrompt').show(); return; }
+          $('#portalContent').show();
+          const s = res.student;
+          $('#studentName').text(s.first_name + ' ' + s.last_name);
+          $('#studentEmail').text(s.email + ' • ' + s.mobile);
+          $('#enrolledCount').text((s.enrolled_courses || []).length);
+          $('#completedCount').text((s.completed_courses || []).length);
+          $('#certCount').text((res.certificates || []).length);
+
+          const coursesHtml = (res.courses || []).map(c => {
+            const enrolled = (s.enrolled_courses || []).includes(c.id);
+            const completed = (s.completed_courses || []).includes(c.id);
+            return `
+              <div class="course-box d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                  <h5 class="mb-1">${c.name}</h5>
+                  <p class="text-muted mb-1">${c.description}</p>
+                  <small class="text-info">${c.duration} • ${c.questions} Questions • Passing ${c.passingScore}%</small>
+                </div>
+                <div class="mt-2 mt-md-0">
+                  ${completed
+                    ? '<span class="badge badge-success p-2">✓ Completed</span>'
+                    : enrolled
+                      ? `<button class="btn btn-success btn-sm" onclick="completeCourse(${c.id})">Complete Assessment &amp; Get Certificate</button>`
+                      : `<button class="btn btn-primary btn-sm" onclick="enrollCourse(${c.id})">Enroll Free</button>`}
+                </div>
+              </div>
+            `;
+          }).join('');
+          $('#coursesList').html(coursesHtml);
+
+          const certsHtml = (res.certificates || []).length
+            ? res.certificates.map(cert => `
+                <div class="course-box d-flex justify-content-between align-items-center flex-wrap">
+                  <div>
+                    <h6 class="mb-1">${cert.course_name}</h6>
+                    <small class="text-muted">Certificate No: <strong>${cert.certificate_number}</strong> • Grade: ${cert.grade} (${cert.obtained_marks}/${cert.total_marks})</small>
+                  </div>
+                  <a href="27-download-certificate.html?cert_id=${encodeURIComponent(cert.id)}" class="btn btn-outline-primary btn-sm mt-2 mt-md-0">View / Download</a>
+                </div>
+              `).join('')
+            : '<p class="text-muted">Complete a course assessment above to unlock your official certificate.</p>';
+          $('#certsList').html(certsHtml);
+        })
+        .fail(function() {
+          $('#authPrompt').show();
+        });
+    }
+
+    function enrollCourse(courseId) {
+      $.post('../api/students-api.php?action=enroll', { course_id: courseId }, loadDashboard);
+    }
+
+    function completeCourse(courseId) {
+      $.post('../api/students-api.php?action=complete_course', { course_id: courseId, score: 92 }, function(res) {
+        if (res.status === 'success') {
+          alert('Congratulations! Certificate ' + res.certificate.certificate_number + ' issued!');
+          loadDashboard();
+        }
+      });
+    }
+
+    function logoutStudent() {
+      $.post('../api/students-api.php?action=logout', function() {
+        window.location.href = '14-student-login.html';
+      });
+    }
+
+    loadDashboard();
+  </script>
+</body>
+</html>

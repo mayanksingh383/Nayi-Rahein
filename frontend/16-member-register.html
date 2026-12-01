@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Registration - Nayi Rahein NGO</title>
+    <meta name="description" content="Register as a member of Nayi Rahein NGO. Get your unique membership number and digital ID card instantly.">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .registration-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .registration-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .registration-header h2 {
+            color: #78d5ef;
+            font-weight: bold;
+        }
+        .form-group label {
+            font-weight: 500;
+            color: #333;
+        }
+        .btn-register {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .btn-register:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .password-strength {
+            margin-top: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #343a40;">
+        <div class="container">
+            <a class="navbar-brand" href="01-index.html">NAYI RAHEIN</a>
+        </div>
+    </nav>
+
+    <div class="registration-container">
+        <div class="registration-header">
+            <h2>Member Registration</h2>
+            <p>Join Nayi Rahein NGO Community</p>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <form id="registrationForm" method="POST">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" class="form-control" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number (10 digits) *</label>
+                <input type="tel" class="form-control" id="phone" name="phone" required placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea class="form-control" id="address" name="address" rows="3" placeholder="Enter your address"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" class="form-control" id="password" name="password" required placeholder="Min 8 chars, uppercase, lowercase, numbers">
+                <div class="password-strength" id="passwordStrength"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password *</label>
+                <input type="password" class="form-control" id="confirm_password" name="confirm_password" required placeholder="Confirm your password">
+            </div>
+
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="agree" name="agree" required>
+                <label class="form-check-label" for="agree">
+                    I agree to the <a href="30-terms-privacy.html" target="_blank">terms and conditions</a>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-register">Register Now</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <p>Already have an account? <a href="17-member-login.html">Login here</a></p>
+        </div>
+    </div>
+
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Password strength checker
+            $('#password').on('keyup', function() {
+                var password = $(this).val();
+                var strength = '';
+                
+                if (password.length >= 8 && 
+                    /[A-Z]/.test(password) && 
+                    /[a-z]/.test(password) && 
+                    /[0-9]/.test(password)) {
+                    strength = '<span style="color: green;">Strong password ✓</span>';
+                } else {
+                    strength = '<span style="color: orange;">Password should have min 8 chars, uppercase, lowercase, numbers</span>';
+                }
+                
+                $('#passwordStrength').html(strength);
+            });
+
+            $('#registrationForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var name = $('#name').val().trim();
+                var email = $('#email').val().trim();
+                var phone = $('#phone').val().trim();
+                var address = $('#address').val().trim();
+                var password = $('#password').val();
+                var confirm_password = $('#confirm_password').val();
+                var alertBox = $('#alertBox');
+
+                // Validation
+                if (password !== confirm_password) {
+                    alertBox.html('<div class="alert alert-error">Passwords do not match!</div>');
+                    return false;
+                }
+
+                if (!$('#agree').is(':checked')) {
+                    alertBox.html('<div class="alert alert-error">Please agree to terms and conditions!</div>');
+                    return false;
+                }
+
+                // Show loading state
+                alertBox.html('<div class="alert" style="background-color: #cce5ff; color: #004085; border: 1px solid #b8daff;">Processing your registration... Please wait.</div>');
+
+                $.ajax({
+                    type: 'POST',
+                    url: '../config/api/members-api.php?action=register',
+                    data: {
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        address: address,
+                        password: password
+                    },
+                    dataType: 'json',
+                    timeout: 10000,
+                    success: function(response) {
+                        console.log('Response:', response);
+                        if (response.status === 'success') {
+                            var membershipNo = response.data && response.data.membership_number ? response.data.membership_number : 'Membership Number';
+                            alertBox.html('<div class="alert alert-success"><strong>Registration successful!</strong><br>Your membership number: <strong>' + membershipNo + '</strong><br>Redirecting to login...</div>');
+                            setTimeout(function() {
+                                window.location.href = '17-member-login.html';
+                            }, 3000);
+                        } else {
+                            alertBox.html('<div class="alert alert-error"><strong>Error:</strong> ' + (response.message || 'Registration failed') + '</div>');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('AJAX Error:', status, error);
+                        console.log('Response text:', xhr.responseText);
+                        
+                        var errorMsg = 'An error occurred. Please try again.';
+                        
+                        if (status === 'timeout') {
+                            errorMsg = 'Request timed out. Please check your connection and try again.';
+                        } else if (xhr.responseText) {
+                            try {
+                                var errorResponse = JSON.parse(xhr.responseText);
+                                if (errorResponse.message) {
+                                    errorMsg = errorResponse.message;
+                                }
+                            } catch(e) {
+                                errorMsg = 'Server error: ' + xhr.status + '. Please contact support.';
+                            }
+                        }
+                        
+                        alertBox.html('<div class="alert alert-error"><strong>Error:</strong> ' + errorMsg + '</div>');
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Nayi Rahein - Services/Icons Section (Reusable on all pages) -->
+    <section class="ftco-section" style="margin-top: 40px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation-1"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Education for Underprivileged Children</h3>
+                            <p>We provide free education, school supplies, and scholarships to underprivileged children.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-charity"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Computer Training</h3>
+                            <p>Empowering 30 young minds every month with essential digital skills and coding knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Internship Program</h3>
+                            <p>Hands-on experience and real-world training to help build successful careers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

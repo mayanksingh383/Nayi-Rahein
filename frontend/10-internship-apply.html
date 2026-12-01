@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Application - Nayi Rahein NGO</title>
+    <meta name="description" content="Apply for an internship with Nayi Rahein NGO">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .application-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .application-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #1E90FF;
+            padding-bottom: 20px;
+        }
+        .application-header h2 {
+            color: #1E90FF;
+            font-weight: bold;
+        }
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #1E90FF;
+            border-radius: 5px;
+        }
+        .form-section h4 {
+            color: #1E90FF;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #1E90FF;
+            outline: none;
+            box-shadow: 0 0 5px rgba(30, 144, 255, 0.3);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: #1E90FF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .btn-submit:hover {
+            background-color: #0070d0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 144, 255, 0.4);
+        }
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+        .required {
+            color: red;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .application-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+        .track-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .track-option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .track-option:hover {
+            border-color: #1E90FF;
+            background-color: #f0f8ff;
+        }
+        .track-option input[type="radio"] {
+            margin-right: 5px;
+        }
+        @media (max-width: 768px) {
+            .track-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #343a40;">
+        <div class="container">
+            <a class="navbar-brand" href="01-index.html">NAYI RAHEIN - Internship</a>
+        </div>
+    </nav>
+
+    <div class="application-container">
+        <div class="application-header">
+            <h2>Internship Application Form</h2>
+            <p>Join Nayi Rahein's Internship Program</p>
+        </div>
+
+        <div id="alertBox"></div>
+
+        <form id="applicationForm" method="POST" enctype="multipart/form-data">
+            <!-- Personal Information Section -->
+            <div class="form-section">
+                <h4>📋 Personal Information</h4>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="firstName" name="firstName" required placeholder="Enter your first name">
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="lastName" name="lastName" required placeholder="Enter your last name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" class="form-control" id="phone" name="phone" required placeholder="10-digit mobile number">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="address" name="address" required placeholder="Complete residential address">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="city" name="city" required placeholder="City name">
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="state" name="state" required placeholder="State name">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pincode">Pincode <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="pincode" name="pincode" required placeholder="6-digit pincode">
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input type="date" class="form-control" id="dob" name="dob" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Information Section -->
+            <div class="form-section">
+                <h4>🎓 Education Information</h4>
+                
+                <div class="form-group">
+                    <label for="institute">College/University Name <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="institute" name="institute" required placeholder="Name of your educational institution">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="degree">Degree/Course <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="degree" name="degree" required placeholder="B.Tech, B.A., M.Tech, etc.">
+                    </div>
+                    <div class="form-group">
+                        <label for="stream">Stream/Branch <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="stream" name="stream" required placeholder="CSE, ECE, Arts, Commerce, etc.">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cgpa">Current CGPA/Percentage <span class="required">*</span></label>
+                        <input type="number" class="form-control" id="cgpa" name="cgpa" step="0.01" min="0" max="10" required placeholder="e.g., 8.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Current Year <span class="required">*</span></label>
+                        <select class="form-control" id="year" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1st">1st Year</option>
+                            <option value="2nd">2nd Year</option>
+                            <option value="3rd">3rd Year</option>
+                            <option value="4th">4th Year</option>
+                            <option value="postgrad">Post Graduate</option>
+                            <option value="recent_grad">Recent Graduate</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Internship Track Section -->
+            <div class="form-section">
+                <h4>🎯 Select Internship Track <span class="required">*</span></h4>
+                <p style="font-size: 13px; color: #666; margin-bottom: 15px;">Choose the track that best matches your interests and skills</p>
+                
+                <div class="track-options">
+                    <label class="track-option">
+                        <input type="radio" name="track" value="Community Development" required>
+                        <strong>🌍 Community<br>Development</strong>
+                    </label>
+                    <label class="track-option">
+                        <input type="radio" name="track" value="Digital & Communications" required>
+                        <strong>💻 Digital &<br>Communications</strong>
+                    </label>
+                    <label class="track-option">
+                        <input type="radio" name="track" value="Research & Documentation" required>
+                        <strong>📊 Research &<br>Documentation</strong>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Skills & Experience Section -->
+            <div class="form-section">
+                <h4>💡 Skills & Experience</h4>
+
+                <div class="form-group">
+                    <label for="skills">Relevant Skills <span class="required">*</span></label>
+                    <textarea class="form-control" id="skills" name="skills" required placeholder="List your relevant skills (e.g., MS Office, Social Media, Data Analysis, Content Writing, etc.)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Relevant Experience/Projects <span class="required">*</span></label>
+                    <textarea class="form-control" id="experience" name="experience" required placeholder="Describe any relevant projects, voluntary work, or professional experience"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="motivation">Why do you want to join Nayi Rahein? <span class="required">*</span></label>
+                    <textarea class="form-control" id="motivation" name="motivation" required placeholder="Tell us about your motivation and what you hope to achieve"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="languages">Languages Known <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="languages" name="languages" required placeholder="e.g., English, Hindi, Punjabi">
+                </div>
+            </div>
+
+            <!-- Availability Section -->
+            <div class="form-section">
+                <h4>📅 Availability & Duration</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duration">Preferred Duration <span class="required">*</span></label>
+                        <select class="form-control" id="duration" name="duration" required>
+                            <option value="">Select Duration</option>
+                            <option value="1 Month">1 Month</option>
+                            <option value="3 Months">3 Months</option>
+                            <option value="6 Months">6 Months</option>
+                            <option value="Flexible">Flexible</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="startDate">Expected Start Date <span class="required">*</span></label>
+                        <input type="date" class="form-control" id="startDate" name="startDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="availability">Weekly Availability <span class="required">*</span></label>
+                    <select class="form-control" id="availability" name="availability" required>
+                        <option value="">Select Availability</option>
+                        <option value="Part-time (4 days/week)">Part-time (4 days/week)</option>
+                        <option value="Part-time (5 days/week)">Part-time (5 days/week)</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Flexible">Flexible</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="workMode">Work Mode Preference <span class="required">*</span></label>
+                    <select class="form-control" id="workMode" name="workMode" required>
+                        <option value="">Select Work Mode</option>
+                        <option value="On-site">On-site (Delhi)</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Resume & Documents Section -->
+            <div class="form-section">
+                <h4>📄 Resume & Documents</h4>
+
+                <div class="form-group">
+                    <label for="resume">Resume/CV (PDF, max 2MB) <span class="required">*</span></label>
+                    <input type="file" class="form-control" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                    <small style="color: #666;">Accepted formats: PDF, DOC, DOCX</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter (Optional)</label>
+                    <textarea class="form-control" id="coverLetter" name="coverLetter" placeholder="Tell us why you're a great fit (optional)"></textarea>
+                </div>
+            </div>
+
+            <!-- Terms & Conditions Section -->
+            <div class="form-section">
+                <h4>✅ Agreement</h4>
+
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="agree1" name="agree1" required>
+                    <label class="form-check-label" for="agree1">
+                        I confirm that the information provided is accurate and complete.
+                    </label>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="agree2" name="agree2" required>
+                    <label class="form-check-label" for="agree2">
+                        I agree to Nayi Rahein's terms and conditions and code of conduct.
+                    </label>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="agree3" name="agree3" required>
+                    <label class="form-check-label" for="agree3">
+                        I understand the internship timeline and can commit to the selected duration.
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Application</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <p>Already submitted? <a href="11-internship-track.html">Track your application status here</a></p>
+            <p><a href="04-internship.html">Back to Internship Page</a></p>
+        </div>
+    </div>
+
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#applicationForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                var formData = new FormData(this);
+                var alertBox = $('#alertBox');
+
+                // Basic validation
+                if (!$('#resume').val()) {
+                    alertBox.html('<div class="alert alert-error">Please upload your resume</div>');
+                    return false;
+                }
+
+                // Show loading state
+                alertBox.html('<div class="alert alert-info">Processing your application... Please wait.</div>');
+
+                $.ajax({
+                    type: 'POST',
+                    url: '../config/api/internship-api.php?action=apply',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    dataType: 'json',
+                    timeout: 15000,
+                    success: function(response) {
+                        console.log('Response:', response);
+                        if (response.status === 'success') {
+                            alertBox.html('<div class="alert alert-success"><strong>Application Submitted Successfully!</strong><br>Your Application ID: <strong>' + response.data.application_id + '</strong><br>You will receive an email confirmation shortly. You can track your application status using your Application ID.<br>Redirecting...</div>');
+                            setTimeout(function() {
+                                window.location.href = '11-internship-track.html?id=' + response.data.application_id;
+                            }, 4000);
+                        } else {
+                            alertBox.html('<div class="alert alert-error"><strong>Error:</strong> ' + (response.message || 'Application submission failed') + '</div>');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('AJAX Error:', status, error);
+                        console.log('Response text:', xhr.responseText);
+                        
+                        var errorMsg = 'An error occurred. Please try again.';
+                        
+                        if (status === 'timeout') {
+                            errorMsg = 'Request timed out. Please check your connection and try again.';
+                        } else if (xhr.responseText) {
+                            try {
+                                var errorResponse = JSON.parse(xhr.responseText);
+                                if (errorResponse.message) {
+                                    errorMsg = errorResponse.message;
+                                }
+                            } catch(e) {
+                                errorMsg = 'Server error: ' + xhr.status + '. Please contact support.';
+                            }
+                        }
+                        
+                        alertBox.html('<div class="alert alert-error"><strong>Error:</strong> ' + errorMsg + '</div>');
+                    }
+                });
+            });
+
+            // Phone number validation
+            $('#phone').on('input', function() {
+                var phone = $(this).val().replace(/[^0-9]/g, '');
+                if (phone.length > 10) {
+                    phone = phone.slice(0, 10);
+                }
+                $(this).val(phone);
+            });
+
+            // Pincode validation
+            $('#pincode').on('input', function() {
+                var pincode = $(this).val().replace(/[^0-9]/g, '');
+                if (pincode.length > 6) {
+                    pincode = pincode.slice(0, 6);
+                }
+                $(this).val(pincode);
+            });
+        });
+    </script>
+
+    <!-- Nayi Rahein - Services/Icons Section (Reusable on all pages) -->
+    <section class="ftco-section" style="margin-top: 40px;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation-1"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Education for Underprivileged Children</h3>
+                            <p>We provide free education, school supplies, and scholarships to underprivileged children.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-charity"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Computer Training</h3>
+                            <p>Empowering 30 young minds every month with essential digital skills and coding knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 d-flex align-self-stretch ftco-animate">
+                    <div class="media block-6 d-flex services p-3 py-4 d-block">
+                        <div class="icon d-flex mb-3"><span class="flaticon-donation"></span></div>
+                        <div class="media-body pl-4">
+                            <h3 class="heading">Free Internship Program</h3>
+                            <p>Hands-on experience and real-world training to help build successful careers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

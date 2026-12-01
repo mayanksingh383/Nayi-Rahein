@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Monitoring Panel - NAYI RAHEIN NGO</title>
+  <link href="../NR.jpg" rel="icon">
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { background: linear-gradient(135deg, #1a3a52 0%, #2d5a7b 100%); min-height: 100vh; font-family: 'Overpass', sans-serif; }
+    .panel-wrap { max-width: 980px; margin: 40px auto; padding: 0 15px; }
+    .card-box { background: #fff; border-radius: 12px; box-shadow: 0 12px 35px rgba(0,0,0,0.2); padding: 35px; }
+    .stat-card { background: #f8fafc; border-left: 4px solid #1a3a52; border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+    .stat-card h3 { margin: 0; color: #1a3a52; font-weight: 800; }
+    .stat-card small { color: #64748b; font-weight: 600; text-transform: uppercase; }
+    .demo-note { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; border-radius: 6px; font-size: 14px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: rgba(0,0,0,0.25);">
+    <div class="container">
+      <a class="navbar-brand" href="01-index.html">NAYI <span style="color:#f86f2d;">RAHEIN</span> — Gov Panel</a>
+      <div class="ml-auto">
+        <a href="01-index.html" class="btn btn-outline-light btn-sm">← Back to Website</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="panel-wrap">
+    <div id="loginView" class="card-box" style="max-width: 500px; margin: 40px auto;">
+      <h2 class="text-center mb-2" style="color:#1a3a52; font-weight:700;">🏛️ Government Official Login</h2>
+      <p class="text-center text-muted mb-4">Authorized Ministry Monitoring &amp; NGO Transparency Portal</p>
+      <div class="demo-note">
+        <strong>Demo Credentials:</strong> Username: <code>admin</code> | Password: <code>govt123</code>
+      </div>
+      <div id="loginAlert"></div>
+      <form id="govtLoginForm">
+        <div class="form-group">
+          <label>Ministry / Department</label>
+          <select class="form-control" name="ministry" required>
+            <option value="">-- Select Ministry --</option>
+            <option value="Ministry of Education">Ministry of Education</option>
+            <option value="Ministry of Skill Development">Ministry of Skill Development &amp; Entrepreneurship</option>
+            <option value="Ministry of Social Justice">Ministry of Social Justice &amp; Empowerment</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Official Username or Email</label>
+          <input type="text" class="form-control" name="username" value="admin" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" name="password" value="govt123" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" style="background:#1a3a52; border:none;">Access Monitoring Panel</button>
+      </form>
+    </div>
+
+    <div id="dashboardView" class="card-box" style="display:none;">
+      <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+        <div>
+          <h2 style="color:#1a3a52; margin:0;">📊 NGO Monitoring Dashboard</h2>
+          <small class="text-muted" id="officialInfo"></small>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="logoutGovt()">Logout</button>
+      </div>
+
+      <div class="row" id="metricsRow"></div>
+
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <h5 style="color:#1a3a52;">Recent Internship Applications</h5>
+          <div id="recentInternships"></div>
+        </div>
+        <div class="col-md-6">
+          <h5 style="color:#1a3a52;">Recent In-Kind Donations</h5>
+          <div id="recentDonations"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/jquery.min.js"></script>
+  <script>
+    function loadStats() {
+      $.getJSON('../api/govt-panel?action=stats', function(res) {
+        if (res.status === 'success') {
+          $('#loginView').hide();
+          $('#dashboardView').show();
+          $('#officialInfo').text(res.user.name + ' • ' + res.user.ministry);
+          const m = res.metrics;
+          $('#metricsRow').html(`
+            <div class="col-md-3 col-6"><div class="stat-card"><small>Lives Impacted</small><h3>${m.lives_impacted}+</h3></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card"><small>Registered Students</small><h3>${m.total_students}</h3></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card"><small>Active Members</small><h3>${m.total_members}</h3></div></div>
+            <div class="col-md-3 col-6"><div class="stat-card"><small>Certificates Issued</small><h3>${m.certificates_issued}</h3></div></div>
+          `);
+          $('#recentInternships').html((res.recent_internships || []).map(i => `
+            <div class="p-2 mb-2 border rounded bg-light">
+              <strong>${i.full_name}</strong> (${i.application_id})<br>
+              <small>${i.track} — <b>${i.status.toUpperCase()}</b></small>
+            </div>
+          `).join('') || '<p class="text-muted">No applications yet.</p>');
+          $('#recentDonations').html((res.recent_donations || []).map(d => `
+            <div class="p-2 mb-2 border rounded bg-light">
+              <strong>${d.category}</strong> by ${d.donorName}<br>
+              <small>${d.description}</small>
+            </div>
+          `).join('') || '<p class="text-muted">No donations yet.</p>');
+        }
+      });
+    }
+
+    $('#govtLoginForm').on('submit', function(e) {
+      e.preventDefault();
+      $.ajax({
+        url: '../api/govt-panel?action=login',
+        type: 'POST',
+        data: $(this).serialize(),
+        dataType: 'json',
+        success: function(res) {
+          if (res.status === 'success') loadStats();
+        },
+        error: function(xhr) {
+          const msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Login failed';
+          $('#loginAlert').html('<div class="alert alert-danger">' + msg + '</div>');
+        }
+      });
+    });
+
+    function logoutGovt() {
+      $.post('../api/govt-panel?action=logout', function() {
+        $('#dashboardView').hide();
+        $('#loginView').show();
+      });
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>

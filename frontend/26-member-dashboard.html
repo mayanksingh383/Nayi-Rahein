@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Dashboard - NAYI RAHEIN NGO</title>
+  <link href="../NR.jpg" rel="icon">
+  <link rel="stylesheet" href="../css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    body { background: #f4f7fb; font-family: 'Overpass', sans-serif; }
+    .dash-banner { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; padding: 30px; border-radius: 12px; margin-bottom: 24px; }
+    .panel-card { background: #fff; border-radius: 12px; box-shadow: 0 5px 18px rgba(0,0,0,0.08); padding: 24px; margin-bottom: 24px; }
+    .panel-card h5 { color: #667eea; font-weight: 700; border-bottom: 2px solid #edf2f7; padding-bottom: 10px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: #343a40;">
+    <div class="container">
+      <a class="navbar-brand" href="01-index.html">NAYI RAHEIN — Member Portal</a>
+      <div class="ml-auto">
+        <a href="01-index.html" class="btn btn-outline-light btn-sm mr-2">Home</a>
+        <button class="btn btn-danger btn-sm" onclick="logoutMember()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-4" id="memberPortal" style="display:none;">
+    <div class="dash-banner d-flex justify-content-between align-items-center flex-wrap">
+      <div>
+        <h2 style="margin:0; color:#fff;" id="memberGreeting">Welcome!</h2>
+        <p style="margin:4px 0 0; opacity:0.9;" id="memberSub"></p>
+      </div>
+      <div class="mt-3 mt-md-0">
+        <a id="idCardLink" href="20-membership-idcard.html" class="btn btn-light btn-sm mr-2">🪪 View ID Card</a>
+        <a href="19-membership-payment.html" class="btn btn-warning btn-sm">💳 Membership / Renewal</a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="panel-card">
+          <h5>👤 Profile Information</h5>
+          <div id="profileDetails"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="panel-card">
+          <h5>🪪 Membership &amp; Certificates</h5>
+          <div id="cardStatus" class="mb-3"></div>
+          <a href="21-membership-certificate-recovery.html" class="btn btn-outline-primary btn-sm mr-2">🔍 Certificate Recovery</a>
+          <a href="08-donate.html" class="btn btn-outline-success btn-sm">🎁 Donate Items</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-5 text-center" id="memberAuthPrompt" style="display:none;">
+    <div class="panel-card mx-auto" style="max-width:480px;">
+      <h3>Member Login Required</h3>
+      <p class="text-muted">Sign in to access your membership ID card, profile, and certificates.</p>
+      <a href="17-member-login.html" class="btn btn-primary mr-2">Member Login</a>
+      <a href="16-member-register.html" class="btn btn-outline-primary">Register</a>
+    </div>
+  </div>
+
+  <script src="../js/jquery.min.js"></script>
+  <script>
+    $.getJSON('../api/members-api.php?action=dashboard')
+      .done(function(res) {
+        if (res.status !== 'success') { $('#memberAuthPrompt').show(); return; }
+        $('#memberPortal').show();
+        const m = res.member;
+        $('#memberGreeting').text('Welcome, ' + m.name + '!');
+        $('#memberSub').text('Membership No: ' + m.membership_number + ' • Status: ' + (m.status || 'active').toUpperCase());
+        $('#profileDetails').html(`
+          <p><strong>Email:</strong> ${m.email}</p>
+          <p><strong>Phone:</strong> ${m.phone}</p>
+          <p><strong>Address:</strong> ${m.address || 'N/A'}</p>
+          <p class="mb-0"><strong>Joined:</strong> ${new Date(m.created_at).toLocaleDateString('en-IN')}</p>
+        `);
+        if (res.id_card) {
+          $('#idCardLink').attr('href', '20-membership-idcard.html?membership_id=' + encodeURIComponent(res.id_card.membership_id));
+          $('#cardStatus').html(`
+            <div class="p-3 bg-light rounded border">
+              <strong>ID Card:</strong> ${res.id_card.card_number}<br>
+              <small class="text-muted">Valid Till: ${new Date(res.id_card.membership_end_date).toLocaleDateString('en-IN')}</small>
+            </div>
+          `);
+        } else {
+          $('#cardStatus').html('<p class="text-muted">No digital ID card generated yet. Complete membership payment to issue one.</p>');
+        }
+      })
+      .fail(function() {
+        $('#memberAuthPrompt').show();
+      });
+
+    function logoutMember() {
+      $.post('../api/members-api.php?action=logout', function() {
+        window.location.href = '15-member-login-selector.html';
+      });
+    }
+  </script>
+</body>
+</html>
